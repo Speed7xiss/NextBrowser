@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>NextBrowser</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="NextBrowser início"><span class="brand-mark">N</span><span>NextBrowser</span></a>
+      <div class="top-actions"><button class="icon-button" id="settingsShortcut" aria-label="Abrir configurações" title="Configurações">⚙</button><span class="status-dot" title="Interface local"></span></div>
+    </header>
+    <main class="home">
+      <section class="hero">
+        <p class="eyebrow">NAVEGUE COM CONTROLE</p>
+        <h1>Seu próximo<br><span>destino começa aqui.</span></h1>
+        <p class="subheading">Privacidade, desempenho e uma experiência mais tranquila.</p>
+        <form class="search" id="searchForm"><span aria-hidden="true">⌕</span><input id="address" type="text" placeholder="Pesquise ou digite um endereço" autocomplete="off" aria-label="Pesquisar ou digitar endereço"><button type="submit">Ir</button></form>
+      </section>
+      <section class="quick-grid" aria-label="Atalhos">
+        <button class="quick-card" data-action="settings"><span class="quick-icon">◈</span><strong>Personalizar</strong><small>Aparência e animações</small></button>
+        <button class="quick-card" data-action="performance"><span class="quick-icon">↗</span><strong>Desempenho</strong><small>Escolha seu perfil</small></button>
+        <button class="quick-card" data-action="privacy"><span class="quick-icon">◇</span><strong>Privacidade</strong><small>Controles de proteção</small></button>
+      </section>
+      <footer>NextBrowser <span>·</span> Uma experiência feita para você.</footer>
+    </main>
+  </div>
+
+  <div class="overlay" id="welcome" hidden>
+    <section class="welcome-dialog" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+      <div class="welcome-orb"><span>N</span></div>
+      <p class="eyebrow">BEM-VINDO AO NEXTBROWSER</p>
+      <h2 id="welcomeTitle">A internet.<br>Do seu jeito.</h2>
+      <p>Uma experiência limpa, com controles simples para equilibrar fluidez, desempenho e privacidade.</p>
+      <button class="primary-button" id="welcomeContinue">Começar <span>→</span></button>
+      <div class="step-dots"><i></i><i></i><i></i></div>
+    </section>
+  </div>
+
+  <aside class="settings-panel" id="settingsPanel" aria-label="Configurações" aria-hidden="true">
+    <div class="panel-head"><div><p class="eyebrow">PREFERÊNCIAS</p><h2>Personalizar</h2></div><button class="icon-button" id="closeSettings" aria-label="Fechar">×</button></div>
+    <section class="setting-section">
+      <h3>Animações da interface</h3><p class="hint">Controla transições e efeitos visuais do NextBrowser.</p>
+      <div class="choice-list" id="motionChoices">
+        <label class="choice"><input type="radio" name="motion" value="full"><span><b>Mais animações</b><small>Transições suaves e detalhes visuais.</small></span></label>
+        <label class="choice"><input type="radio" name="motion" value="reduced"><span><b>Menos animações</b><small>Movimentos discretos e rápidos.</small></span></label>
+        <label class="choice"><input type="radio" name="motion" value="none"><span><b>Desativadas</b><small>Remove animações não essenciais.</small></span></label>
+      </div>
+    </section>
+    <section class="setting-section">
+      <h3>Otimização</h3><p class="hint">Perfis iniciais. O modo customizado permite ajustar cada opção.</p>
+      <div class="preset-grid">
+        <button class="preset active" data-preset="balanced"><b>Equilibrado</b><small>Recomendado</small></button>
+        <button class="preset" data-preset="performance"><b>Desempenho</b><small>Menos atividade em segundo plano</small></button>
+        <button class="preset" data-preset="memory"><b>Economia de memória</b><small>Descarrega abas inativas</small></button>
+        <button class="preset" data-preset="custom"><b>Customizado</b><small>Configure manualmente</small></button>
+      </div>
+      <div class="custom-options" id="customOptions" hidden>
+        <label class="toggle-row"><span><b>Descarregar abas inativas</b><small>Libera recursos de abas sem uso.</small></span><input type="checkbox" id="unloadTabs" checked></label>
+        <label class="toggle-row"><span><b>Reduzir atividade em segundo plano</b><small>Limita tarefas não essenciais.</small></span><input type="checkbox" id="backgroundWork" checked></label>
+        <label class="toggle-row"><span><b>Economizar animações</b><small>Reduz efeitos para priorizar fluidez.</small></span><input type="checkbox" id="saveMotion"></label>
+      </div>
+      <p class="security-note">Otimizações não desativam isolamento de sites, sandbox ou validação de certificados.</p>
+    </section>
+    <div class="panel-footer"><span id="saveStatus" role="status">As alterações são salvas neste protótipo.</span><button class="primary-button" id="doneSettings">Concluir</button></div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
