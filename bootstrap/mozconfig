@@ -1,0 +1,9 @@
+# NextBrowser initial Firefox build configuration.
+# Copy this file to the root of a Mozilla source checkout as "mozconfig".
+# See https://firefox-source-docs.mozilla.org/setup/configuring_build_options.html
+
+ac_add_options --enable-application=browser
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-nextbrowser
+
+# Never add options that disable sandboxing, site isolation,
+# certificate validation, or other security protections.
