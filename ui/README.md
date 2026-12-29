@@ -1,15 +1,21 @@
 # NextBrowser UI prototype
 
-This folder contains a standalone, dependency-free HTML/CSS/JavaScript prototype for the browser home screen and first-run customization experience.
+Interface de referência para a experiência visual do NextBrowser. O objetivo é manter uma hierarquia previsível, poucos elementos simultâneos, espaçamento consistente, controles agrupados por função e comportamento responsivo.
 
-## Included
-- Minimal dark home screen and search field.
-- One-time welcome animation, remembered in local storage.
-- Settings drawer with full, reduced and disabled motion modes.
-- Balanced, performance, memory-saving and custom optimization profiles.
-- Responsive layout and reduced-motion accessibility support.
+## Estrutura da interface
+- Faixa superior com identidade, abas, navegação e campo de endereço.
+- Barra lateral compacta para Início, Favoritos, Histórico, Downloads e Configurações.
+- Página inicial com busca central e três atalhos, sem widgets decorativos desnecessários.
+- Configurações agrupadas em Aparência, Desempenho, Privacidade e Inicialização.
+- Menu compacto e tela de boas-vindas de primeira execução.
 
-## Important integration boundary
-This is a runnable UI prototype, not yet the privileged Firefox browser chrome. Its settings are stored in the prototype's local storage and do not change Gecko's process scheduler, tab unloading, cache, sandbox or other native browser internals. The search field opens a URL in a new browser tab and is only a demonstration.
+## Interações disponíveis neste protótipo
+- Abrir páginas de biblioteca vazias para Favoritos, Histórico e Downloads.
+- Abrir/fechar configurações, alternar preferências de movimento e perfis visuais.
+- Guardar preferências e o estado de boas-vindas no armazenamento local.
+- Enviar pesquisas para DuckDuckGo ou abrir endereços HTTP(S) em uma nova aba do navegador hospedeiro.
 
-The next integration step is to port the visual components into Gecko's browser chrome, connect preferences to supported Firefox prefs, and test the first-run state using Firefox profile preferences. Never disable Fission, sandboxing or certificate validation for a performance preset.
+## Limites técnicos
+Esta pasta continua sendo um protótipo HTML/CSS/JavaScript independente. A barra de abas, o histórico, downloads e favoritos ainda não são o sistema nativo do Firefox/Gecko; as páginas de biblioteca são estados de interface demonstrativos. A navegação abre uma aba no navegador hospedeiro, não uma aba Gecko dentro do NextBrowser. As opções de otimização não alteram processos, memória, sandbox, Fission ou cache do motor. A integração real exige portar os componentes para o browser chrome do Gecko, ligar preferências a APIs suportadas e validar cada recurso em builds do navegador.
+
+Nenhum modo de desempenho deve desativar isolamento de sites, sandbox, validação de certificados ou outras proteções fundamentais.
