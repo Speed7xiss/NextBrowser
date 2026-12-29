@@ -1,46 +1,50 @@
 # NextBrowser
 
-**Navegador open source brasileiro, com foco em segurança e privacidade.**
+**Navegador open source brasileiro, com foco em segurança, privacidade e baixo consumo de recursos.**
 
 Comunidade: https://discord.gg/72AqQheQA
 
-NextBrowser será uma distribuição independente baseada no código-fonte do Mozilla Firefox/Gecko. A proposta é manter a compatibilidade da web e a infraestrutura madura do Firefox, enquanto construímos identidade, políticas de privacidade, configurações seguras e verificações próprias.
+NextBrowser é uma distribuição independente baseada no Mozilla Firefox/Gecko. A proposta é preservar a compatibilidade da web e a infraestrutura madura do Firefox, com identidade, políticas de privacidade, configurações seguras e verificações próprias.
 
-> **Status: fundação do projeto.** Este repositório ainda não contém um navegador compilável nem o código-fonte completo do Firefox. Ele contém arquitetura, políticas e configuração inicial. Não anunciaremos recursos como implementados antes de existirem e passarem por testes.
+> **Status: bootstrap de desenvolvimento.** O repositório agora inclui automação inicial para obter e compilar Gecko no Windows e configurações de desempenho. Ainda não contém o código-fonte completo do Firefox, um instalador NextBrowser ou um binário final. Recursos só serão anunciados como implementados depois de integrados e testados.
 
 ## Princípios
 - Segurança por padrão e privilégio mínimo.
 - Preservar isolamento de sites, processos e sandbox do upstream.
-- Proteção contra rastreamento ativada por padrão, com controles compreensíveis.
-- Permissões explícitas, específicas por site e revogáveis.
+- Reduzir trabalho em segundo plano e permitir descarregamento de abas sob pressão de memória.
+- Proteção contra rastreamento e permissões explícitas por site.
 - HTTPS-first e tratamento correto de erros de certificado.
 - Nenhuma telemetria própria do NextBrowser por padrão.
 - Atualizações de segurança do Firefox acompanhadas e integradas rapidamente.
-- Mudanças de segurança cobertas por testes e revisão.
 
 ## Base tecnológica
 - **Gecko:** renderização e plataforma web.
 - **SpiderMonkey:** JavaScript e WebAssembly.
 - **Necko:** infraestrutura de rede.
-- **Firefox Fission e sandbox:** isolamento e defesa em profundidade, mantidos conforme o upstream.
+- **Firefox Fission e sandbox:** isolamento e defesa em profundidade, preservados conforme o upstream.
 
-O NextBrowser não pretende criar um motor HTML/CSS/JavaScript do zero nesta fase.
+## Build no Windows
+Requisitos: Git, Python 3, Visual Studio 2022 com ferramentas C++ e Windows SDK. O bootstrap oficial pode solicitar dependências adicionais.
 
-## Pesquisa e especificações
-- docs/UPSTREAM_COMPONENTS.md — projetos open source de referência e estratégia de reutilização.
-- docs/CRYPTOGRAPHY.md — TLS, armazenamento protegido e futuro sync E2EE.
-- docs/FEATURE_MATRIX.md — compatibilidade planejada.
-- docs/ARCHITECTURE.md — arquitetura e limites do projeto.
-- docs/SECURITY_MODEL.md — modelo de ameaças e requisitos.
-- docs/ROADMAP.md — etapas verificáveis.
-- security/policies/DEFAULTS.md — proposta de configurações seguras (ainda não implementadas).
-- security/policies/ — políticas propostas e seus estados.
-- bootstrap/mozconfig — configuração inicial para uma árvore de fontes Mozilla.
+```powershell
+.\scripts\build-firefox.ps1
+```
 
-## Começar
-Leia a documentação oficial: https://firefox-source-docs.mozilla.org/
+O script obtém o código-fonte Gecko em uma pasta `gecko-dev` ao lado do repositório, executa o bootstrap Mozilla e compila com `mach`. A primeira compilação exige bastante espaço em disco, memória e tempo. Consulte [docs/BUILDING.md](docs/BUILDING.md).
 
-O arquivo bootstrap/mozconfig é um ponto de partida para ser usado dentro de uma árvore de fontes Mozilla; ele não transforma este repositório, sozinho, em uma árvore completa do Firefox.
+## Desempenho
+Consulte [docs/PERFORMANCE.md](docs/PERFORMANCE.md). O projeto mantém Fission e sandbox ativos; não reduziremos segurança apenas para baixar o uso de RAM. Consumo real precisa ser medido com conjuntos de páginas e extensões reproduzíveis.
+
+## Documentação
+- [Arquitetura](docs/ARCHITECTURE.md)
+- [Modelo de segurança](docs/SECURITY_MODEL.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Criptografia](docs/CRYPTOGRAPHY.md)
+- [Compatibilidade](docs/FEATURE_MATRIX.md)
+- [Projetos upstream](docs/UPSTREAM_COMPONENTS.md)
+- [Políticas padrão propostas](security/policies/DEFAULTS.md)
+
+Documentação oficial do Firefox: https://firefox-source-docs.mozilla.org/
 
 ## Licenças e marcas
 O código do Firefox é majoritariamente distribuído sob MPL 2.0, mas contém componentes com outras licenças. Cada componente incorporado deve manter seus avisos e cumprir sua licença específica. NextBrowser é independente e não é endossado pela Mozilla.
