@@ -1,9 +1,11 @@
-# NextBrowser initial Firefox build configuration.
-# Copy this file to the root of a Mozilla source checkout as "mozconfig".
+# NextBrowser Firefox/Gecko release configuration.
+# Copy to the root of a Mozilla source checkout as "mozconfig".
 # See https://firefox-source-docs.mozilla.org/setup/configuring_build_options.html
 
 ac_add_options --enable-application=browser
+ac_add_options --enable-release
+ac_add_options --enable-lto
 mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-nextbrowser
 
-# Never add options that disable sandboxing, site isolation,
-# certificate validation, or other security protections.
+# Security note: never disable sandboxing, Fission/site isolation,
+# certificate validation, or other security protections for performance.
