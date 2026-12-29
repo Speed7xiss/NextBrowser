@@ -6,7 +6,10 @@ Comunidade: https://discord.gg/72AqQheQA
 
 NextBrowser é uma distribuição independente baseada no Mozilla Firefox/Gecko. A proposta é preservar a compatibilidade da web e a infraestrutura madura do Firefox, com identidade, políticas de privacidade, configurações seguras e verificações próprias.
 
-> **Status: bootstrap de desenvolvimento.** O repositório agora inclui automação inicial para obter e compilar Gecko no Windows e configurações de desempenho. Ainda não contém o código-fonte completo do Firefox, um instalador NextBrowser ou um binário final. Recursos só serão anunciados como implementados depois de integrados e testados.
+> **Status: bootstrap de desenvolvimento.** O repositório inclui automação inicial de build Gecko no Windows, uma interface visual protótipo e configurações propostas de desempenho. Ainda não contém o código-fonte completo do Firefox, um instalador NextBrowser ou um binário final. A interface web ainda precisa ser integrada ao browser chrome do Gecko.
+
+## Interface
+Abra `ui/index.html` no navegador para testar o protótipo. Inclui tela inicial limpa, animação de boas-vindas de primeira execução, painel de configurações, níveis de animação e perfis de otimização. Consulte [ui/README.md](ui/README.md) para os limites da demonstração: preferências do protótipo ainda não controlam os subsistemas nativos do Gecko.
 
 ## Princípios
 - Segurança por padrão e privilégio mínimo.
