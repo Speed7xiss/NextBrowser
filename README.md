@@ -26,10 +26,14 @@ NextBrowser será uma distribuição independente baseada no código-fonte do Mo
 
 O NextBrowser não pretende criar um motor HTML/CSS/JavaScript do zero nesta fase.
 
-## Estrutura
+## Pesquisa e especificações
+- docs/UPSTREAM_COMPONENTS.md — projetos open source de referência e estratégia de reutilização.
+- docs/CRYPTOGRAPHY.md — TLS, armazenamento protegido e futuro sync E2EE.
+- docs/FEATURE_MATRIX.md — compatibilidade planejada.
 - docs/ARCHITECTURE.md — arquitetura e limites do projeto.
 - docs/SECURITY_MODEL.md — modelo de ameaças e requisitos.
 - docs/ROADMAP.md — etapas verificáveis.
+- security/policies/DEFAULTS.md — proposta de configurações seguras (ainda não implementadas).
 - security/policies/ — políticas propostas e seus estados.
 - bootstrap/mozconfig — configuração inicial para uma árvore de fontes Mozilla.
 
