@@ -107,7 +107,7 @@
   $("#menuButton").addEventListener("click",()=>{menu.hidden=!menu.hidden;});
   document.addEventListener("click",event=>{if(!menu.hidden&&!menu.contains(event.target)&&event.target!==$("#menuButton"))menu.hidden=true;});
   document.addEventListener("keydown",event=>{if(event.key==="Escape"){if(panel.classList.contains("open"))closeSettings();menu.hidden=true;}});
-  $$("[data-view]").forEach(button=>button.addEventListener("click",()=>setView(button.dataset.view)));
+  document.addEventListener("click",event=>{const button=event.target.closest("[data-view]");if(button)setView(button.dataset.view);});
   motionInputs.forEach(input=>input.addEventListener("change",()=>{settings.motion=input.value;persistSettings();applySettings();}));
   presets.forEach(button=>button.addEventListener("click",()=>{
     settings.preset=button.dataset.preset;
