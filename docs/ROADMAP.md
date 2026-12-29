@@ -1,40 +1,50 @@
 # Roadmap
 
-Os estados são conservadores. Um item só passa para implementado após código, build e validação.
+Os estados são conservadores. Um item só passa para implementado após código integrado ao Gecko, build e validação reproduzível.
 
 ## Fase 0 — Fundação
 - [x] Definir Firefox/Gecko como base.
 - [x] Documentar arquitetura e modelo de ameaças.
 - [x] Criar política de reporte de segurança.
-- [ ] Definir plataforma desktop inicial e ambiente de build.
+- [x] Definir nome NextBrowser e primeira direção de identidade visual.
 - [ ] Fixar a primeira revisão upstream do Firefox.
+- [ ] Definir e validar plataforma desktop inicial.
 
-## Fase 1 — Build reproduzível
-- [ ] Preparar checkout da árvore Mozilla.
-- [ ] Validar mozconfig no Windows e Linux.
-- [ ] Automatizar build de desenvolvimento.
-- [ ] Registrar versão upstream e dependências.
+## Fase 1 — Build real e rastreável
+- [ ] Preparar checkout Gecko em ambiente Mozilla suportado.
+- [ ] Compilar upstream sem alterações.
+- [ ] Fixar commit upstream e toolchain.
+- [ ] Automatizar build NextBrowser e registrar logs/artefatos.
 - [ ] Executar testes oficiais relevantes.
 
-## Fase 2 — Identidade
-- [ ] Nome, ícones e identidade visual originais.
-- [ ] Página inicial e interface próprias.
-- [ ] Preferências NextBrowser separadas das upstream.
-- [ ] Preservar atualização e recuperação de perfil.
+## Fase 2 — Identidade integrada ao browser chrome
+- [x] Criar marca vetorial e guia visual inicial.
+- [x] Criar protótipo independente de layout.
+- [ ] Integrar nome, ícones, strings Fluent e tema à janela Gecko.
+- [ ] Substituir a tela inicial demonstrativa por página interna real.
+- [ ] Validar abas, barra de endereço, menus e acessibilidade nativos.
 
-## Fase 3 — Privacidade verificável
-- [ ] Política anti-tracking padrão documentada e testada.
-- [ ] Controles claros de cookies e armazenamento por site.
-- [ ] Painel de permissões por origem.
-- [ ] Telemetria própria desativada por padrão e auditável.
-- [ ] Testes de fingerprinting sem promessas absolutas.
+## Fase 3 — Funcionalidade de produto
+- [ ] Navegação real, múltiplas abas/janelas e restauração de sessão.
+- [ ] Favoritos, histórico, downloads, PDF e impressão integrados.
+- [ ] Extensões WebExtensions e permissões por origem.
+- [ ] Perfis, limpeza de dados e preferências.
+- [ ] Busca configurável e sugestões da barra de endereço.
+- [ ] Sincronização opcional, se houver infraestrutura segura e política de privacidade.
 
-## Fase 4 — Segurança e manutenção
-- [ ] Acompanhar advisories e releases Firefox.
-- [ ] Processo de atualização upstream documentado.
-- [ ] Testes de regressão de sandbox, Fission e TLS.
+## Fase 4 — Privacidade, segurança e desempenho
+- [ ] Proteção anti-tracking e controles de armazenamento testados.
+- [ ] Manter Fission, sandbox e validação TLS.
+- [ ] Testes de regressão de segurança e compatibilidade.
+- [ ] Benchmarks reproduzíveis de RAM, CPU e inicialização.
+- [ ] Processo de atualização upstream e resposta a vulnerabilidades.
+
+## Fase 5 — Distribuição
+- [ ] Instalador e desinstalador.
+- [ ] Atualizações verificadas e artefatos assinados.
+- [ ] Matriz de plataformas suportadas e notas de versão.
+- [ ] Testes de migração/recuperação de perfil.
 - [ ] Auditoria externa antes de alegações fortes de segurança.
-- [ ] Releases assinadas, hashes e notas de segurança.
 
 ## Critério de release
-Não publicar versão estável sem build reproduzível, atualização de segurança funcional, testes relevantes passando e processo de resposta a vulnerabilidades definido.
+Não publicar versão estável sem build reproduzível, atualização de segurança funcional, testes relevantes passando, instalador validado e processo de resposta a vulnerabilidades definido.
