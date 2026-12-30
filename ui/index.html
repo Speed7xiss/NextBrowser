@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark"><title>NextBrowser</title><meta name="theme-color" content="#090d14"><link rel="icon" type="image/svg+xml" href="assets/nextbrowser-icon.svg"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="browser">
+  <header class="chrome">
+    <div class="chrome-top">
+      <a class="brand" href="#" aria-label="NextBrowser início"><img class="brand-logo" src="assets/nextbrowser-mark.svg" alt=""><span>NextBrowser</span></a>
+      <div class="window-actions"><button class="icon-button" id="settingsShortcut" aria-label="Configurações" title="Configurações">⚙</button><span class="status-dot" title="Protótipo local"></span></div>
+    </div>
+    <div class="tab-row" id="tabRow" aria-label="Abas">
+      <button class="tab active" data-tab="home"><span class="tab-favicon">N</span><span class="tab-title">Nova guia</span><span class="tab-close" aria-hidden="true">×</span></button>
+      <button class="new-tab" id="newTab" aria-label="Nova aba" title="Nova aba">+</button>
+    </div>
+    <div class="toolbar">
+      <div class="nav-controls"><button class="tool-button" id="back" aria-label="Voltar" title="Voltar">←</button><button class="tool-button" id="forward" aria-label="Avançar" title="Avançar">→</button><button class="tool-button" id="reload" aria-label="Recarregar" title="Recarregar">↻</button></div>
+      <form class="address-bar" id="searchForm"><span class="lock" aria-hidden="true">◇</span><input id="address" type="text" placeholder="Pesquisar ou inserir endereço" autocomplete="off" spellcheck="false" aria-label="Pesquisar ou inserir endereço"><button type="submit" aria-label="Ir">↵</button></form>
+      <button class="tool-button" id="bookmarkCurrent" aria-label="Adicionar favorito" title="Adicionar favorito">☆</button>
+      <button class="tool-button" id="menuButton" aria-label="Abrir menu" title="Menu">⋯</button>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside class="rail" aria-label="Navegação">
+      <button class="rail-button active" data-view="home" title="Início" aria-label="Início">⌂</button>
+      <button class="rail-button" data-view="bookmarks" title="Favoritos" aria-label="Favoritos">☆</button>
+      <button class="rail-button" data-view="history" title="Histórico" aria-label="Histórico">◷</button>
+      <button class="rail-button" data-view="downloads" title="Downloads" aria-label="Downloads">↓</button>
+      <span class="rail-spacer"></span><button class="rail-button" data-view="settings" title="Configurações" aria-label="Configurações">⚙</button>
+    </aside>
+    <main class="page" id="pageContent">
+      <section class="home-view">
+        <div class="hero"><img class="hero-symbol" src="assets/nextbrowser-mark.svg" alt=""><p class="eyebrow">NAVEGUE COM CLAREZA</p><h1>Menos ruído.<br><span>Mais internet.</span></h1><p class="subheading">Um espaço organizado para explorar a web com privacidade e controle.</p>
+          <form class="home-search" id="homeSearch"><span>⌕</span><input id="homeAddress" type="text" placeholder="O que você quer encontrar?" aria-label="Pesquisar na web"><button type="submit">Pesquisar</button></form>
+        </div>
+        <section class="section-block"><div class="section-heading"><div><p class="eyebrow">ACESSO RÁPIDO</p><h2>Seus espaços</h2></div><span class="section-caption">Tudo no seu lugar</span></div>
+          <div class="shortcut-grid"><button class="shortcut" data-view="bookmarks"><span class="shortcut-icon">☆</span><b>Favoritos</b><small>Sites salvos para depois</small></button><button class="shortcut" data-view="history"><span class="shortcut-icon">◷</span><b>Histórico</b><small>Continue de onde parou</small></button><button class="shortcut" data-view="downloads"><span class="shortcut-icon">↓</span><b>Downloads</b><small>Arquivos recentes</small></button></div>
+        </section>
+        <footer><span class="footer-mark">N</span> NextBrowser <span class="footer-sep">·</span> Privacidade por padrão, sem distrações.</footer>
+      </section>
+    </main>
+  </div>
+</div>
+<div class="menu-popover" id="menuPopover" hidden><button data-view="bookmarks">☆　Favoritos</button><button data-view="history">◷　Histórico</button><button data-view="downloads">↓　Downloads</button><button data-view="settings">⚙　Configurações</button></div>
+<div class="overlay" id="welcome" hidden><section class="welcome-dialog" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle"><div class="welcome-orb">N</div><p class="eyebrow">BEM-VINDO AO NEXTBROWSER</p><h2 id="welcomeTitle">A internet.<br>Do seu jeito.</h2><p>Uma experiência organizada, com controles simples para equilibrar fluidez, desempenho e privacidade.</p><button class="primary-button" id="welcomeContinue">Começar <span>→</span></button><div class="step-dots"><i></i><i></i><i></i></div></section></div>
+<aside class="settings-panel" id="settingsPanel" aria-label="Configurações" aria-hidden="true">
+  <div class="panel-head"><div><p class="eyebrow">PREFERÊNCIAS</p><h2>Configurações</h2></div><button class="icon-button" id="closeSettings" aria-label="Fechar">×</button></div>
+  <nav class="settings-nav" aria-label="Categorias"><a href="#appearance">Aparência</a><a href="#performance">Desempenho</a><a href="#privacy">Privacidade</a><a href="#startup">Inicialização</a></nav>
+  <section class="setting-section" id="appearance"><h3>Aparência</h3><p class="hint">Uma interface discreta, com movimento sob seu controle.</p><div class="choice-list"><label class="choice"><input type="radio" name="motion" value="full"><span><b>Animações suaves</b><small>Transições completas e discretas.</small></span></label><label class="choice"><input type="radio" name="motion" value="reduced"><span><b>Animações reduzidas</b><small>Movimentos mais rápidos e sutis.</small></span></label><label class="choice"><input type="radio" name="motion" value="none"><span><b>Sem animações</b><small>Interface estática.</small></span></label></div></section>
+  <section class="setting-section" id="performance"><h3>Desempenho</h3><p class="hint">Escolha uma prioridade. As opções nativas ainda serão integradas ao Gecko.</p><div class="preset-grid"><button class="preset active" data-preset="balanced"><b>Equilibrado</b><small>Uso geral</small></button><button class="preset" data-preset="performance"><b>Desempenho</b><small>Menos tarefas em segundo plano</small></button><button class="preset" data-preset="memory"><b>Memória</b><small>Prioriza liberar recursos</small></button><button class="preset" data-preset="custom"><b>Personalizado</b><small>Controle manual</small></button></div>
+    <div class="custom-options" id="customOptions" hidden><label class="toggle-row"><span><b>Descarregar abas inativas</b><small>Permite liberar recursos de abas paradas.</small></span><input type="checkbox" id="unloadTabs" checked></label><label class="toggle-row"><span><b>Reduzir atividade em segundo plano</b><small>Limita tarefas não essenciais.</small></span><input type="checkbox" id="backgroundWork" checked></label><label class="toggle-row"><span><b>Reduzir efeitos visuais</b><small>Prioriza uma interface mais leve.</small></span><input type="checkbox" id="saveMotion"></label></div>
+  </section>
+  <section class="setting-section" id="privacy"><h3>Privacidade e segurança</h3><div class="info-row"><span><b>Isolamento de sites</b><small>Faz parte da base de segurança planejada.</small></span><span class="state-tag">Preservado</span></div><div class="info-row"><span><b>Proteção contra rastreamento</b><small>Integração com controles nativos pendente.</small></span><span class="state-tag pending">A integrar</span></div><p class="security-note">Nenhum perfil de desempenho deve desativar sandbox, isolamento de sites ou validação de certificados.</p></section>
+  <section class="setting-section" id="startup"><h3>Inicialização</h3><p class="hint">A tela inicial deste protótipo abre em uma nova guia. Restaurar sessões será integrado ao navegador nativo.</p></section>
+  <div class="panel-footer"><span id="saveStatus" role="status">Preferências locais do protótipo.</span><button class="primary-button" id="doneSettings">Concluir</button></div>
+</aside>
+<div class="scrim" id="scrim" hidden></div><script src="app.js"></script>
+</body></html>
