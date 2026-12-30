@@ -4,7 +4,6 @@
 
 ac_add_options --enable-application=browser
 ac_add_options --enable-release
-ac_add_options --enable-lto
 mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-nextbrowser
 
 # Security note: never disable sandboxing, Fission/site isolation,
