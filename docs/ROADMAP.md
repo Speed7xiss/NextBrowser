@@ -32,6 +32,7 @@ Os estados são conservadores. Um item só passa para implementado após código
 - [ ] Perfis, limpeza de dados e preferências.
 - [ ] Busca configurável e sugestões da barra de endereço.
 - [x] Criar protótipo de workspace Dev baseado em Monaco.
+- [x] Definir arquitetura-alvo de compatibilidade com Code-OSS e API de extensões do VS Code.
 - [ ] Integrar aba Dev nativa ao browser chrome do Gecko.
 - [ ] Empacotar Monaco localmente, sem CDN em runtime de produção.
 - [ ] Implementar workspace, salvamento e preview com isolamento de processo.
