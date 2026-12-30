@@ -11,7 +11,7 @@ Os estados são conservadores. Um item só passa para implementado após código
 - [ ] Definir e validar plataforma desktop inicial.
 
 ## Fase 1 — Build real e rastreável
-- [ ] Preparar checkout Gecko em ambiente Mozilla suportado.
+- [x] Adicionar scripts de bootstrap/build alinhados ao fluxo MozillaBuild documentado.\n- [ ] Preparar checkout Gecko em ambiente Mozilla suportado.
 - [ ] Compilar upstream sem alterações.
 - [ ] Fixar commit upstream e toolchain.
 - [ ] Automatizar build NextBrowser e registrar logs/artefatos.
