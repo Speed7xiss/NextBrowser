@@ -1,6 +1,6 @@
 # Roadmap
 
-Os estados são conservadores. Um item só passa para implementado após código integrado ao Gecko, build e validação reproduzível. Documentar uma arquitetura não equivale a implementar a funcionalidade.
+Os estados são conservadores. Um item só passa para implementado após código integrado ao Gecko, build e validação reproduzível. Documentar uma arquitetura ou criar um protótipo não equivale a implementar a funcionalidade nativa.
 
 ## Fase 0 — Fundação
 - [x] Definir Firefox/Gecko como base.
@@ -31,6 +31,11 @@ Os estados são conservadores. Um item só passa para implementado após código
 - [ ] Extensões WebExtensions e permissões por origem.
 - [ ] Perfis, limpeza de dados e preferências.
 - [ ] Busca configurável e sugestões da barra de endereço.
+- [x] Criar protótipo de workspace Dev baseado em Monaco.
+- [ ] Integrar aba Dev nativa ao browser chrome do Gecko.
+- [ ] Empacotar Monaco localmente, sem CDN em runtime de produção.
+- [ ] Implementar workspace, salvamento e preview com isolamento de processo.
+- [ ] Implementar terminal, LSP e debugger com permissões e limites de segurança.
 - [ ] Sincronização opcional, somente após protocolo E2E revisado e implementação cliente/servidor.
 
 ## Fase 4 — Privacidade, segurança e desempenho
