@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>NextBrowser Dev</title>
+  <link rel="stylesheet" href="./dev.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">N</span><span>NextBrowser <b>Dev</b></span></div>
+      <div class="project-name"><span class="dot"></span><span id="projectLabel">Workspace local</span></div>
+      <div class="top-actions">
+        <button id="openFolder" class="quiet">Abrir pasta</button>
+        <button id="saveFile" class="quiet">Salvar</button>
+        <button id="runPreview" class="primary">Pré-visualizar <span>↗</span></button>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <aside class="activity">
+        <button class="activity-btn active" title="Explorer" aria-label="Explorer">▤</button>
+        <button class="activity-btn" title="Buscar" aria-label="Buscar" id="searchToggle">⌕</button>
+        <button class="activity-btn" title="Extensões" aria-label="Extensões" id="extensionsButton">◇</button>
+        <div class="activity-spacer"></div>
+        <button class="activity-btn" title="Configurações" aria-label="Configurações" id="settingsButton">⚙</button>
+      </aside>
+
+      <aside class="sidebar">
+        <div class="sidebar-heading"><span>EXPLORER</span><button id="newFile" title="Novo arquivo">＋</button></div>
+        <div class="project-root"><span>⌄</span><b>WORKSPACE</b><button id="newFolder" title="Nova pasta">▧</button></div>
+        <div id="fileTree" class="file-tree"></div>
+        <div class="sidebar-footer"><span class="status-led"></span> Armazenamento local</div>
+      </aside>
+
+      <section class="editor-column">
+        <div class="tabs" id="tabs"></div>
+        <div class="editor-toolbar">
+          <div class="breadcrumbs" id="breadcrumbs">workspace / welcome.md</div>
+          <div class="editor-actions"><button id="splitEditor" title="Dividir editor">◫</button><button id="toggleMinimap" title="Minimap">▥</button><button id="moreMenu" title="Mais ações">···</button></div>
+        </div>
+        <div id="editor" class="editor"></div>
+        <div class="editor-status"><span id="languageStatus">Markdown</span><span id="cursorStatus">Ln 1, Col 1</span><span>UTF-8</span><span>Spaces: 2</span><span class="status-right">NextBrowser Dev</span></div>
+      </section>
+
+      <aside class="preview" id="previewPane">
+        <div class="preview-heading"><div><span class="preview-dot"></span><b>LIVE PREVIEW</b></div><div><button id="refreshPreview" title="Atualizar">↻</button><button id="closePreview" title="Fechar">×</button></div></div>
+        <div class="preview-address"><span>◉</span><span id="previewUrl">Local preview</span><button id="openPreviewExternal" title="Abrir em nova aba">↗</button></div>
+        <iframe id="previewFrame" title="Pré-visualização local" sandbox="allow-scripts allow-forms"></iframe>
+        <div class="preview-empty" id="previewEmpty"><div class="preview-icon">◇</div><b>Seu espaço de criação</b><p>Abra um arquivo HTML e clique em Pré-visualizar para ver o resultado aqui.</p></div>
+      </aside>
+    </section>
+
+    <footer class="bottom-bar"><span><i></i> Pronto</span><span id="workspaceInfo">1 arquivo · Local</span><span class="bottom-spacer"></span><button id="togglePreview">Preview</button><button id="toggleTerminal">Terminal</button></footer>
+    <section class="terminal" id="terminal"><div class="terminal-head"><b>OUTPUT</b><button id="closeTerminal">×</button></div><div class="terminal-body"><span class="terminal-prompt">nextbrowser-dev</span> <span>O terminal integrado será habilitado na integração nativa com Gecko.</span></div></section>
+  </main>
+  <input id="folderInput" type="file" webkitdirectory multiple hidden>
+  <input id="fileInput" type="file" hidden>
+  <script src="./dev.js"></script>
+</body>
+</html>
