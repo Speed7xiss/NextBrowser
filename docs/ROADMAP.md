@@ -1,6 +1,6 @@
 # Roadmap
 
-Os estados são conservadores. Um item só passa para implementado após código integrado ao Gecko, build e validação reproduzível.
+Os estados são conservadores. Um item só passa para implementado após código integrado ao Gecko, build e validação reproduzível. Documentar uma arquitetura não equivale a implementar a funcionalidade.
 
 ## Fase 0 — Fundação
 - [x] Definir Firefox/Gecko como base.
@@ -11,7 +11,8 @@ Os estados são conservadores. Um item só passa para implementado após código
 - [ ] Definir e validar plataforma desktop inicial.
 
 ## Fase 1 — Build real e rastreável
-- [x] Adicionar scripts de bootstrap/build alinhados ao fluxo MozillaBuild documentado.\n- [ ] Preparar checkout Gecko em ambiente Mozilla suportado.
+- [x] Adicionar scripts de bootstrap/build alinhados ao fluxo MozillaBuild documentado.
+- [ ] Preparar checkout Gecko em ambiente Mozilla suportado.
 - [ ] Compilar upstream sem alterações.
 - [ ] Fixar commit upstream e toolchain.
 - [ ] Automatizar build NextBrowser e registrar logs/artefatos.
@@ -30,11 +31,14 @@ Os estados são conservadores. Um item só passa para implementado após código
 - [ ] Extensões WebExtensions e permissões por origem.
 - [ ] Perfis, limpeza de dados e preferências.
 - [ ] Busca configurável e sugestões da barra de endereço.
-- [ ] Sincronização opcional, se houver infraestrutura segura e política de privacidade.
+- [ ] Sincronização opcional, somente após protocolo E2E revisado e implementação cliente/servidor.
 
 ## Fase 4 — Privacidade, segurança e desempenho
-- [ ] Proteção anti-tracking e controles de armazenamento testados.
-- [ ] Manter Fission, sandbox e validação TLS.
+- [x] Documentar arquitetura privacy-first e limites dos mecanismos de busca.
+- [x] Definir plano de escala para serviços opcionais de sincronização.
+- [ ] Implementar controles nativos de sugestões remotas e telemetria.
+- [ ] Integrar proteção de dados locais ao armazenamento real do Gecko; cobrir WAL, backups e recuperação.
+- [ ] Implementar e auditar sincronização ponta a ponta, caso aprovada.
 - [ ] Testes de regressão de segurança e compatibilidade.
 - [ ] Benchmarks reproduzíveis de RAM, CPU e inicialização.
 - [ ] Processo de atualização upstream e resposta a vulnerabilidades.
